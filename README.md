@@ -74,6 +74,15 @@ I keep consequential actions behind scoped approval, current evidence, and recei
 
 **Limit.** Ready to use on Windows only: the router has not been exercised elsewhere and macOS is unsupported. Two of the three open defects sit in a non-default mode. There is no packaged installer; it is built from the tree.
 
+### [harness-mesh](https://github.com/OnourImpram/harness-mesh)
+
+**Problem.** Running Claude Code, Codex, and Antigravity side-by-side degrades into manual copy-pasting between terminals or polling loops that burn model quota while waiting.
+
+**Mechanism.** A single zero-dependency MCP stdio server coordinates all three tools over plain-Markdown task contracts (`type: task-handoff`), OS-native runtime queues, four transports (`inbox`, `spawn`, `codex queue`, and loopback Antigravity IDE), zero-token `fs.watch` waits, and a Maker != Checker self-approval warning.
+
+**Verification.** [`v0.1.1`](https://github.com/OnourImpram/harness-mesh/releases/tag/v0.1.1) is the current public release under `Apache-2.0`. At commit [`2bb13b5`](https://github.com/OnourImpram/harness-mesh/commit/2bb13b5ee2353a2655240ae1c84a937b7ac5a249), its SHA-pinned Node 22 and 24 matrices on Ubuntu, macOS, and Windows passed `npm run check` (`18/18` tests, lint, secret scan) and `npm run self-check` (positive and negative gate controls) after an independent security audit (`0` critical, high, medium, or low findings).
+
+**Limit.** External MCP hosts typically omit `ANTIGRAVITY_LS_ADDRESS`, so cross-client dispatch defaults to `spawn` or `inbox` rather than `ide`. Strictly local-first; multi-machine sync is out of scope.
 ### [autofusion](https://github.com/OnourImpram/autofusion)
 
 **Problem.** A larger model panel is not automatically a better panel. Models can share blind spots, judges can be biased by answer order, and a polished synthesis can hide unresolved contradictions.
